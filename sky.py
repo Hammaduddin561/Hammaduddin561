@@ -48,7 +48,7 @@ def sky(width):
     return ''.join(out) + '</g>'
 
 for suffix,width in [('',900),('-mobile',520)]:
-    file = Path(f'assets/year{suffix}.svg')
+    file = Path(f'assets/starlight{suffix}.svg')
     before, rest = file.read_text().split('<!--months-->')
     _, after = rest.split('<!--end-months-->')
     result = before + '<!--months-->' + sky(width) + '<!--end-months-->' + after
