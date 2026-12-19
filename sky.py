@@ -1,5 +1,4 @@
 """Render the current UTC calendar year from the public GitHub contribution grid."""
-import calendar
 import math
 import random
 import re
@@ -46,7 +45,7 @@ def sky(width):
             out.append(f'<g opacity="{.48+.52*strength:.3f}" transform="scale({.54+strength:.3f})"><circle r="18" fill="url(#shine)"/><path d="M0 -11L2 -2 9 0 2 2 0 11 -2 2 -9 0 -2 -2Z" fill="#fffad7"/></g>')
         else:
             out.append('<circle r="4" fill="#263d59" stroke="#fdebc7"/>')
-        out.append(f'<text x="{offset:.1f}" text-anchor="middle" y="{dy}" font-size="16" stroke="#243e59" stroke-width="3" paint-order="stroke">{calendar.month_abbr[month]} {label}</text></g>')
+        out.append(f'<text x="{offset:.1f}" text-anchor="middle" y="{dy}" font-size="16" stroke="#243e59" stroke-width="3" paint-order="stroke">{label}</text></g>')
     return ''.join(out) + '</g>'
 
 for suffix,width in [('',900),('-mobile',520)]:
