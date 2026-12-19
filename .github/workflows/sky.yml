@@ -1,0 +1,22 @@
+name: Refresh contribution sky
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['sky.py', '.github/workflows/sky.yml']
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 sky.py
+      - run: |
+          git add assets/year.svg assets/year-mobile.svg
+          git diff --cached --quiet && exit 0
+          git -c user.name=Hammaduddin561 -c user.email=hammaduddin57@gmail.com commit -m "Refresh monthly contribution stars"
+          git push
