@@ -33,18 +33,18 @@ def sky(width):
         rng = random.Random(date)
         x, y = rng.uniform(12,width-12), rng.uniform(123,403)
         radius = min(3, .7 + math.sqrt(value)*.37)
-        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius:.2f}" fill="#e2f8ff"><title>{date} · {value}</title><animate attributeName="opacity" values=".85;.24;.85" dur="{rng.uniform(3,7):.1f}s" repeatCount="indefinite"/></circle>')
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius:.2f}" fill="#e2f8ff"><title>{date} · {value}</title><animate attributeName="opacity" values=".72;1;.12;.9;.72" keyTimes="0;.2;.42;.64;1" begin="-{rng.uniform(0,5):.2f}s" dur="{rng.uniform(2.5,5):.2f}s" repeatCount="indefinite"/></circle>')
     for month, (x,y) in enumerate(anchors,1):
         value = counts[month-1]
         strength = math.sqrt(value/max(1,max(counts)))
         x = x*width/900
-        out.append(f'<g transform="translate({x:.1f} {y})">')
+        out.append(f'<g transform="translate({x:.1f} {y})"><animate attributeName="opacity" values="1;.48;1;.88;1" begin="-{month*.83:.2f}s" dur="{3+month%5*.47:.2f}s" repeatCount="indefinite"/>')
         out.append(f'<g opacity="{.48+.52*strength:.3f}" transform="scale({.54+strength:.3f})"><circle r="18" fill="url(#shine)"/><path d="M0 -11L2 -2 9 0 2 2 0 11 -2 2 -9 0 -2 -2Z" fill="#fffad7"/></g>')
         out.append('</g>')
     return ''.join(out) + '</g>'
 
 for suffix,width in [('',900),('-mobile',520)]:
-    file = Path(f'assets/starcord{suffix}.svg')
+    file = Path(f'assets/twinkle{suffix}.svg')
     before, rest = file.read_text().split('<!--months-->')
     _, after = rest.split('<!--end-months-->')
     result = before + '<!--months-->' + sky(width) + '<!--end-months-->' + after
